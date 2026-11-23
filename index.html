@@ -61,6 +61,10 @@
   --appoint-tellhow-url: url('assets/img/appoint-tellhow.jpg');
   --appoint-kanggan-url: url('assets/img/appoint-kanggan.jpg');
   --cert-venetian-url: url('assets/img/cert-venetian.png');
+  --project-splatmatrix-url: url('assets/img/project-splatmatrix.jpg');
+  --project-splatwander-url: url('assets/img/project-splatwander.jpg');
+  --project-realm-url: url('assets/img/project-realm.jpg');
+  --project-paperveil-url: url('assets/img/project-paperveil.jpg');
 }
 
 /* ============================================================
@@ -1117,13 +1121,14 @@ section {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 30px 0;
+  height: 360px;
+  margin-bottom: 24px;
   perspective: 1000px;
 }
 
 .book-3d {
-  width: 170px;
-  height: 240px;
+  width: 190px;
+  height: 268px;
   position: relative;
   transform: rotateY(-18deg) rotateX(8deg);
   transform-style: preserve-3d;
@@ -1175,7 +1180,7 @@ section {
 .award-media-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16/10;
+  height: 360px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -1188,8 +1193,9 @@ section {
   width: 100%;
   height: 100%;
   background-image: var(--award-url);
-  background-size: cover;
-  background-position: center 20%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -1266,6 +1272,65 @@ section {
   color: var(--text-muted);
 }
 
+.award-video-trigger {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: rgba(0, 242, 254, 0.06);
+  border: 1px solid var(--border-accent);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.award-video-trigger:hover {
+  background: rgba(0, 242, 254, 0.14);
+  box-shadow: 0 0 22px rgba(0, 242, 254, 0.2);
+  transform: translateY(-2px);
+}
+
+.award-video-thumb {
+  position: relative;
+  width: 84px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #020617 center/cover no-repeat;
+}
+
+.award-video-play-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 17, 0.45);
+  color: var(--accent-cyan);
+  font-size: 16px;
+}
+
+.award-video-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.award-video-meta strong {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.award-video-meta span {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-cyan);
+}
+
 /* 产业大卡片 (跨整行) */
 .industry-wide-card {
   grid-column: 1 / -1;
@@ -1317,6 +1382,248 @@ section {
   font-weight: 700;
   border-radius: 6px;
   backdrop-filter: blur(8px);
+}
+
+/* ============================================================
+   9.5 代表项目与技术矩阵 (PROJECTS MATRIX)
+   ============================================================ */
+.projects-flagship-card {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+  padding: 36px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.project-poster-box {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-accent);
+  cursor: pointer;
+  background: #020617;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.project-poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-poster-box:hover .project-poster-img {
+  transform: scale(1.02);
+}
+
+.project-poster-bg {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-poster-box:hover .project-poster-bg,
+.project-card-visual.has-photo:hover .project-poster-bg {
+  transform: scale(1.05);
+}
+
+.project-poster-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(5, 8, 17, 0.85);
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  color: var(--accent-cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.project-modules-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+
+.project-module-chip {
+  padding: 4px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(0, 242, 254, 0.08);
+  border: 1px solid rgba(0, 242, 254, 0.22);
+  color: var(--text-main);
+}
+
+.project-module-chip span {
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.project-video-wrap {
+  margin: 18px 0 22px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-accent);
+  background: #020617;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.project-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(0, 242, 254, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-cyan);
+}
+
+.project-video-player {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  background: #000;
+  object-fit: contain;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-visual {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
+  background: #020617;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+.project-card-visual.has-photo {
+  cursor: pointer;
+  padding: 0;
+}
+
+.project-card-visual.has-photo .project-poster-bg {
+  width: 100%;
+  height: 100%;
+}
+
+.project-visual-orb {
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.32), transparent 70%);
+  pointer-events: none;
+}
+
+.project-visual-orb.violet {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.36), transparent 70%);
+}
+
+.project-visual-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-cyan);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.project-visual-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+  position: relative;
+  z-index: 1;
+}
+
+.project-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.project-tech-tag {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+}
+
+.project-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}
+
+.project-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: rgba(0, 242, 254, 0.1);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.project-link-btn:hover {
+  background: var(--accent-cyan);
+  color: #050811;
+  box-shadow: 0 0 18px var(--glow-cyan);
+  transform: translateY(-1px);
+}
+
+.project-domain-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 /* ============================================================
@@ -1563,6 +1870,17 @@ footer {
   height: 600px;
 }
 
+.lightbox-video-render {
+  max-width: 88vw;
+  max-height: 75vh;
+  width: 1000px;
+  border-radius: 16px;
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 0 60px rgba(0, 242, 254, 0.25), 0 25px 50px rgba(0, 0, 0, 0.9);
+  background: #000;
+  outline: none;
+}
+
 .lightbox-meta-bar {
   margin-top: 18px;
   padding: 8px 20px;
@@ -1633,11 +1951,13 @@ footer {
   }
 
   .about-grid,
-  .industry-wide-card {
+  .industry-wide-card,
+  .projects-flagship-card {
     grid-template-columns: 1fr;
   }
 
-  .achievements-grid {
+  .achievements-grid,
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1749,17 +2069,10 @@ footer {
 <!-- 顶部导航 -->
 <nav id="navbar">
   <div class="container nav-container">
-    <a href="#" class="nav-brand">
-      <div class="nav-logo-icon">◈</div>
-      <div class="nav-brand-title">
-        <span>杜建军 · 简历</span>
-        <span>AIGC_3D LAB</span>
-      </div>
-    </a>
-
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" class="nav-anchor">关于我</a></li>
       <li><a href="#career" class="nav-anchor">履历经历</a></li>
+      <li><a href="#projects" class="nav-anchor">代表项目</a></li>
       <li><a href="#achievements" class="nav-anchor">专业成就</a></li>
       <li><a href="#training" class="nav-anchor">培训教学</a></li>
     </ul>
@@ -1791,7 +2104,6 @@ footer {
         </div>
 
         <h1 class="hero-title">
-          杜建军<br>
           <span class="text-gradient">AIGC_3D Vision</span>
         </h1>
 
@@ -1892,7 +2204,9 @@ footer {
           </div>
           <div class="skill-pills">
             <span class="skill-pill">AIGC 前沿视觉生成</span>
-            <span class="skill-pill">3D 视觉与空间计算</span>
+            <span class="skill-pill">3D/4DGS 辐射场重建</span>
+            <span class="skill-pill">WebXR / WebGPU 交互</span>
+            <span class="skill-pill">空间智能工具链自研</span>
             <span class="skill-pill">虚拟现实 (VR/XR) 产业规划</span>
             <span class="skill-pill">现代产业学院学科共建</span>
             <span class="skill-pill">数字展馆产品化运作</span>
@@ -1972,6 +2286,12 @@ footer {
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
           </div>
+          <div class="timeline-proof-row">
+            <div class="timeline-proof-info">
+              主导自研 <strong>SplatMatrix 灵境云枢</strong>（全栈式 3D/4DGS 辐射场与 AI+XR 空间智能创作引擎），并推出 <strong>SplatWander・揽境闲游</strong>、<strong>Realm Beyond the Door · 门后异界</strong>、<strong>Paperveil・纸纱之境</strong> 等多款在线 WebXR / 3D 立体空间交互作品，打通从资产生成、空间编辑到展陈交付与 4K 运镜出片的完整闭环。
+              <a href="#projects" class="timeline-link" style="margin-left: 8px;">查看代表项目 ↓</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1981,7 +2301,7 @@ footer {
         <div class="glass-card timeline-card">
           <div class="timeline-header">
             <div class="timeline-role-wrap">
-              <span class="timeline-role">馆长 · 技术产品部总监</span>
+              <span class="timeline-role">馆长</span>
               <span class="timeline-tag-pill corp">科技场馆 · 运营管理</span>
             </div>
             <span class="timeline-time">2026</span>
@@ -2062,7 +2382,7 @@ footer {
         <div class="glass-card timeline-card">
           <div class="timeline-header">
             <div class="timeline-role-wrap">
-              <span class="timeline-role">产业链办公室秘书</span>
+              <span class="timeline-role">省级产业链办公室秘书</span>
               <span class="timeline-tag-pill gov">政府产业 · 战略推进</span>
             </div>
             <span class="timeline-time">2021 - 2022</span>
@@ -2194,16 +2514,202 @@ footer {
   </div>
 </section>
 
-<!-- 03 / 专业成就 -->
+<!-- 03 / 代表项目与技术矩阵 -->
+<section id="projects">
+  <div class="container">
+    <div class="section-head reveal-item">
+      <div class="section-tag">03 / Featured Projects &amp; Platforms</div>
+      <h2 class="section-title">自研引擎与代表性空间作品</h2>
+      <p class="section-desc">聚焦 3D/4DGS 辐射场与 AI+XR 空间智能，构建从底层全栈生产工具链到在线可交互 WebXR 应用的完整产品矩阵</p>
+    </div>
+
+    <!-- 旗舰跨栏大卡：SplatMatrix 灵境云枢 -->
+    <div class="glass-card projects-flagship-card reveal-item">
+      <div class="project-poster-box" onclick="openLightbox('project_splatmatrix', 'SplatMatrix 灵境云枢 —— 3D实景六大功能全览')" title="点击查看 SplatMatrix 六大功能原图">
+        <img src="assets/img/project-splatmatrix.jpg" alt="SplatMatrix 灵境云枢 3D实景六大功能" class="project-poster-img">
+        <div class="project-poster-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>点击查看大图</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="card-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Flagship Platform · 自研全栈平台</span>
+        </div>
+        <h3 class="card-title">SplatMatrix 灵境云枢</h3>
+        <p class="card-desc" style="margin-bottom: 12px;">
+          <strong>全栈式 3D/4DGS 辐射场与 AI+XR 空间智能创作引擎</strong>。面向文旅文博、影视创作、数字孪生与展厅展陈场景，贯通资产检索转制、单图 2 秒 AI 生成百万级高斯、网格毫秒级熔炼、CUDA/VR 亿级高斯编辑、展厅大屏交付与 4K 空间运镜直出全流程。
+        </p>
+
+        <div class="project-modules-wrap">
+          <span class="project-module-chip"><span>Explorer</span> 景探器</span>
+          <span class="project-module-chip"><span>Generator</span> 元造器</span>
+          <span class="project-module-chip"><span>Mesh</span> 网熔器</span>
+          <span class="project-module-chip"><span>Matrix</span> 灵境云枢</span>
+          <span class="project-module-chip"><span>Studio</span> 光境空间</span>
+          <span class="project-module-chip"><span>Gallery</span> 景阅厅</span>
+          <span class="project-module-chip"><span>Cine</span> 瞬影透镜</span>
+        </div>
+
+        <div class="project-video-wrap">
+          <div class="project-video-bar">
+            <span>▶ SplatMatrix 灵境云枢 · 官方宣传片</span>
+            <span>4K UHD · MP4</span>
+          </div>
+          <video class="project-video-player" controls preload="metadata" playsinline poster="assets/img/project-splatmatrix-poster.jpg">
+            <source src="https://assets.aigc3d.top/resume/splatmatrix-promo-4k.mp4" type="video/mp4">
+            您的浏览器暂不支持 HTML5 视频播放。
+          </video>
+        </div>
+
+        <div class="card-footer-meta">
+          <span>技术栈：CUDA · Python · Tauri · WebGPU · WebXR</span>
+          <span>7 大工业级模块</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三列在线旗舰作品网格 -->
+    <div class="projects-grid">
+      <!-- 作品 1：SplatWander 揽境闲游 -->
+      <div class="glass-card project-card reveal-item">
+        <div class="project-card-visual has-photo" onclick="openLightbox('project_splatwander', 'SplatWander · 揽境闲游 —— 实景三维空间漫游与交互创作端')" title="点击查看 SplatWander 实景大图">
+          <div class="project-poster-bg" style="background-image: var(--project-splatwander-url);"></div>
+          <div class="project-poster-badge" style="padding: 4px 9px; font-size: 10px;">
+            <span>点击放大</span>
+          </div>
+        </div>
+        <div class="card-tag">
+          <span>WebGPU / WebXR · 实景空间创作端</span>
+        </div>
+        <h3 class="card-title" style="font-size: 19px;">SplatWander · 揽境闲游</h3>
+        <p class="card-desc">
+          基于 PlayCanvas 与开源 <code>splat-walk</code> 深度扩展自研。支持最多 3 座实时空间传送门（FIFO）跨景穿梭、光影自适应机器人替身、9 式粒子技能、3D《黑客帝国》数字雨、寂静岭表里世界 Shader、高斯空间画刷编辑与 4K 运镜 MP4 直出，完整适配 Quest 3 / PICO 4。
+        </p>
+        <div class="project-tags-row">
+          <span class="project-tech-tag">3D/4DGS</span>
+          <span class="project-tech-tag">Spatial Portals</span>
+          <span class="project-tech-tag">4K Virtual Cam</span>
+          <span class="project-tech-tag">WebXR</span>
+        </div>
+        <div class="project-card-actions">
+          <span class="project-domain-hint">wander.aigc3d.top</span>
+          <a href="https://wander.aigc3d.top" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+            <span>在线体验</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 作品 2：Realm Beyond the Door · 门后异界 -->
+      <div class="glass-card project-card reveal-item">
+        <div class="project-card-visual has-photo" onclick="openLightbox('project_realm', 'Realm Beyond the Door · 门后异界 —— 20 组实景 3DGS 世界无缝穿越')" title="点击查看 门后异界 实景大图">
+          <div class="project-poster-bg" style="background-image: var(--project-realm-url);"></div>
+          <div class="project-poster-badge" style="padding: 4px 9px; font-size: 10px;">
+            <span>点击放大</span>
+          </div>
+        </div>
+        <div class="card-tag">
+          <span>WebXR · 多世界空间传送门体验</span>
+        </div>
+        <h3 class="card-title" style="font-size: 19px;">Realm Beyond the Door · 门后异界</h3>
+        <p class="card-desc">
+          同属 SplatMatrix 生态的全球化 WebXR 沉浸体验作品。以伦敦实景为起点，通过实时模板透视传送门直连 20 个云端分块 <code>.spz</code> 3DGS 世界，并支持本地拖入 <code>.spz/.ply/.sog</code>；内置 19 种 VR 手柄射线特效、左手腕空间控制面板与表里世界切换。
+        </p>
+        <div class="project-tags-row">
+          <span class="project-tech-tag">20 .spz Worlds</span>
+          <span class="project-tech-tag">3-Portal FIFO</span>
+          <span class="project-tech-tag">VR Wrist HUD</span>
+          <span class="project-tech-tag">Cloudflare R2</span>
+        </div>
+        <div class="project-card-actions">
+          <span class="project-domain-hint">realm.aigc3d.top</span>
+          <a href="https://realm.aigc3d.top" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+            <span>在线体验</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 作品 3：Paperveil 纸纱之境 -->
+      <div class="glass-card project-card reveal-item">
+        <div class="project-card-visual has-photo" onclick="openLightbox('project_paperveil', 'Paperveil · 纸纱之境 —— 立体折纸世界 3D 立体与 WebXR 双模式交互作品')" title="点击查看 Paperveil 实景大图">
+          <div class="project-poster-bg" style="background-image: var(--project-paperveil-url);"></div>
+          <div class="project-poster-badge" style="padding: 4px 9px; font-size: 10px;">
+            <span>点击放大</span>
+          </div>
+        </div>
+        <div class="card-tag">
+          <span>Three.js · 3D 立体 &amp; WebXR 双模式</span>
+        </div>
+        <h3 class="card-title" style="font-size: 19px;">Paperveil · 纸纱之境</h3>
+        <p class="card-desc">
+          基于 MIT 开源 Papertrails 深度拓展。独立研发 <strong>Full/Half-SBS 3D 立体输出管线</strong>（离轴视锥视差/会聚实时调节、双屏同步光标与 3D 明信片拍摄）及 <strong>WebXR 双模式</strong>（微缩立体书双手抓握缩放旋转 + 等身提灯引萤漫步），搭配动态雷雨声景与中英双语 UI。
+        </p>
+        <div class="project-tags-row">
+          <span class="project-tech-tag">Three.js</span>
+          <span class="project-tech-tag">Side-by-Side 3D</span>
+          <span class="project-tech-tag">WebXR Dual-Mode</span>
+          <span class="project-tech-tag">MIT Derived</span>
+        </div>
+        <div class="project-card-actions">
+          <span class="project-domain-hint">paper.aigc3d.top</span>
+          <a href="https://paper.aigc3d.top" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+            <span>在线体验</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 / 专业成就 -->
 <section id="achievements">
   <div class="container">
     <div class="section-head reveal-item">
-      <div class="section-tag">03 / Major Achievements</div>
-      <h2 class="section-title">学术专著与国际行业成就</h2>
+      <div class="section-tag">04 / Major Achievements</div>
+      <h2 class="section-title">国际行业成就与学术专著</h2>
       <p class="section-desc">在国际数字媒体前沿竞技场、权威出版体系及地方产业生态发展中留下坚实印记</p>
     </div>
 
     <div class="achievements-grid">
+      <!-- 国际大奖卡片 (带媒体截图与放大预览) -->
+      <div class="glass-card achievement-feature-card reveal-item">
+        <div class="award-media-wrapper" onclick="openLightbox('award', 'The Polys 6th Annual Immersive Awards · 全球五强提名认证')">
+          <div class="award-screenshot-img"></div>
+          <div class="media-hover-overlay">
+            <div class="zoom-hint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              <span>查看提名原图</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          <span>Global Honor · 2026.03</span>
+        </div>
+        <h3 class="card-title">The Polys 全球沉浸式媒体大奖 Top 5</h3>
+        <p class="card-desc">
+          AIGC_3D视觉实验室作品凭借卓越的三维生成技术与跨媒介视听语言，入选美国第六届 <strong>The Polys Immersive Awards</strong> 沉浸式大奖，荣获<strong>「年度 AI · 3D 视频创作者」全球五强提名</strong>，系<strong>本届沉浸式媒体大奖唯一华人入围</strong>，代表中国前沿技术团队亮相全球行业殿堂。
+        </p>
+        <div class="award-video-trigger" onclick="openVideoLightbox('https://assets.aigc3d.top/resume/polys-awards.mp4', 'assets/img/polys-awards-poster.jpg', 'The Polys 6th Annual Immersive Awards · 颁奖现场视频')" title="点击播放 The Polys 颁奖现场视频">
+          <div class="award-video-thumb" style="background-image: url('assets/img/polys-awards-poster.jpg');">
+            <div class="award-video-play-icon">▶</div>
+          </div>
+          <div class="award-video-meta">
+            <strong>观看 The Polys 颁奖现场视频</strong>
+            <span>OFFICIAL AWARDS CEREMONY · 点击大屏播放</span>
+          </div>
+        </div>
+        <div class="card-footer-meta">
+          <span>赛事：美国 · 第六届 The Polys Awards</span>
+          <span>Nominee · Top 5</span>
+        </div>
+      </div>
+
       <!-- 专著卡片 (带 3D 浮动书本) -->
       <div class="glass-card achievement-feature-card reveal-item">
         <div class="book-showcase-container" onclick="openLightbox('book', '《AIGC 新媒体技能与应用实战》封面 · 北京航空航天大学出版社')">
@@ -2223,31 +2729,6 @@ footer {
         <div class="card-footer-meta">
           <span>出版单位：北京航空航天大学出版社</span>
           <span>ISBN 认证出版</span>
-        </div>
-      </div>
-
-      <!-- 国际大奖卡片 (带媒体截图与放大预览) -->
-      <div class="glass-card achievement-feature-card reveal-item">
-        <div class="award-media-wrapper" onclick="openLightbox('award', 'The Polys 6th Annual Immersive Awards · 全球五强提名认证')">
-          <div class="award-screenshot-img"></div>
-          <div class="media-hover-overlay">
-            <div class="zoom-hint">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-              <span>查看提名原图</span>
-            </div>
-          </div>
-        </div>
-        <div class="card-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-          <span>Global Honor · 2026.03</span>
-        </div>
-        <h3 class="card-title">The Polys 全球沉浸式媒体大奖 Top 5</h3>
-        <p class="card-desc">
-          AIGC_3D视觉实验室作品凭借卓越的三维生成技术与跨媒介视听语言，入选美国第六届 <strong>The Polys Immersive Awards</strong> 沉浸式大奖，荣获<strong>「年度 AI · 3D 视频创作者」全球五强提名</strong>，代表中国前沿技术团队亮相全球行业殿堂。
-        </p>
-        <div class="card-footer-meta">
-          <span>赛事：美国 · 第六届 The Polys Awards</span>
-          <span>Nominee · Top 5</span>
         </div>
       </div>
 
@@ -2283,11 +2764,11 @@ footer {
   </div>
 </section>
 
-<!-- 04 / 培训教学 -->
+<!-- 05 / 培训教学 -->
 <section id="training">
   <div class="container">
     <div class="section-head reveal-item">
-      <div class="section-tag">04 / Education & Training</div>
+      <div class="section-tag">05 / Education & Training</div>
       <h2 class="section-title">前沿培训与产教融合</h2>
       <p class="section-desc">将实验室科研实践沉淀为体系化技术课程，深入双一流高校与电子信息先锋企业</p>
     </div>
@@ -2364,6 +2845,7 @@ footer {
   <button class="lightbox-close-btn" id="lightboxClose" aria-label="关闭预览">&times;</button>
   <div class="lightbox-dialog" onclick="event.stopPropagation()">
     <div class="lightbox-img-render" id="lightboxImg"></div>
+    <video class="lightbox-video-render" id="lightboxVideo" controls playsinline style="display: none;"></video>
     <div class="lightbox-meta-bar" id="lightboxTitle"></div>
   </div>
 </div>
@@ -2567,11 +3049,28 @@ const mediaSources = {
   'cert_venetian': {
     url: 'var(--cert-venetian-url)',
     defaultCaption: '澳门威尼斯人度假村酒店（The Venetian Macao）· 2007年开幕创建者 (Founder) 官方荣誉证书'
+  },
+  'project_splatmatrix': {
+    url: 'var(--project-splatmatrix-url)',
+    defaultCaption: 'SplatMatrix 灵境云枢 —— 3D实景六大功能全览'
+  },
+  'project_splatwander': {
+    url: 'var(--project-splatwander-url)',
+    defaultCaption: 'SplatWander · 揽境闲游 —— 实景三维空间漫游与交互创作端'
+  },
+  'project_realm': {
+    url: 'var(--project-realm-url)',
+    defaultCaption: 'Realm Beyond the Door · 门后异界 —— 20 组实景 3DGS 世界无缝穿越'
+  },
+  'project_paperveil': {
+    url: 'var(--project-paperveil-url)',
+    defaultCaption: 'Paperveil · 纸纱之境 —— 立体折纸世界 3D 立体与 WebXR 双模式交互作品'
   }
 };
 
 const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
+const lightboxVideo = document.getElementById('lightboxVideo');
 const lightboxTitle = document.getElementById('lightboxTitle');
 const lightboxClose = document.getElementById('lightboxClose');
 
@@ -2579,13 +3078,35 @@ function openLightbox(key, customCaption) {
   const item = mediaSources[key];
   if (!item) return;
 
+  if (lightboxVideo) {
+    lightboxVideo.pause();
+    lightboxVideo.style.display = 'none';
+  }
+  lightboxImg.style.display = 'block';
   lightboxImg.style.backgroundImage = item.url;
   lightboxTitle.textContent = customCaption || item.defaultCaption;
   lightboxModal.classList.add('active');
   document.body.style.overflow = 'hidden';
 }
 
+function openVideoLightbox(src, poster, caption) {
+  if (!lightboxVideo) return;
+  lightboxImg.style.display = 'none';
+  lightboxVideo.style.display = 'block';
+  if (poster) lightboxVideo.poster = poster;
+  if (lightboxVideo.getAttribute('src') !== src) {
+    lightboxVideo.src = src;
+  }
+  lightboxTitle.textContent = caption || '视频播放';
+  lightboxModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  lightboxVideo.play().catch(() => {});
+}
+
 function closeLightbox() {
+  if (lightboxVideo) {
+    lightboxVideo.pause();
+  }
   lightboxModal.classList.remove('active');
   document.body.style.overflow = '';
 }
