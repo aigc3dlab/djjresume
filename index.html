@@ -2577,10 +2577,10 @@ footer {
         <div class="project-video-wrap">
           <div class="project-video-bar">
             <span>▶ SplatMatrix 灵境云枢 · 官方宣传片</span>
-            <span>4K UHD · MP4</span>
+            <span>HLS ABR · 自适应高清</span>
           </div>
-          <video class="project-video-player" controls preload="metadata" playsinline poster="assets/img/project-splatmatrix-poster.jpg">
-            <source src="https://assets.aigc3d.top/resume/splatmatrix-promo-4k.mp4" type="video/mp4">
+          <video id="splatmatrixPromoVideo" class="project-video-player" controls preload="metadata" playsinline poster="assets/img/project-splatmatrix-poster.jpg" data-hls-src="https://assets.aigc3d.top/resume/hls/promo/master.m3u8?v=2" data-mp4-src="https://assets.aigc3d.top/resume/splatmatrix-promo.mp4?v=2">
+            <source src="https://assets.aigc3d.top/resume/splatmatrix-promo.mp4?v=2" type="video/mp4">
             您的浏览器暂不支持 HTML5 视频播放。
           </video>
         </div>
@@ -3126,6 +3126,47 @@ function openLightbox(key, customCaption) {
   document.body.style.overflow = 'hidden';
 }
 
+function attachAdaptiveVideo(video, hlsSrc, mp4Src, autoPlay = false) {
+  if (!video) return null;
+  const tryPlay = () => {
+    if (autoPlay) video.play().catch(() => {});
+  };
+
+  if (hlsSrc && window.Hls && window.Hls.isSupported()) {
+    const hls = new window.Hls({
+      startLevel: -1,
+      capLevelToPlayerSize: true,
+      maxBufferLength: 20,
+      maxMaxBufferLength: 40
+    });
+    hls.loadSource(hlsSrc);
+    hls.attachMedia(video);
+    hls.on(window.Hls.Events.MANIFEST_PARSED, tryPlay);
+    hls.on(window.Hls.Events.ERROR, (_, data) => {
+      if (data && data.fatal && mp4Src) {
+        hls.destroy();
+        if (video.getAttribute('src') !== mp4Src) {
+          video.src = mp4Src;
+        }
+        tryPlay();
+      }
+    });
+    return hls;
+  }
+
+  if (hlsSrc && video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = hlsSrc;
+    tryPlay();
+    return null;
+  }
+
+  if (mp4Src && video.getAttribute('src') !== mp4Src) {
+    video.src = mp4Src;
+  }
+  tryPlay();
+  return null;
+}
+
 function openVideoLightbox(src, poster, caption, hlsSrc) {
   if (!lightboxVideo) return;
   destroyActiveHls();
@@ -3139,39 +3180,40 @@ function openVideoLightbox(src, poster, caption, hlsSrc) {
   lightboxModal.classList.add('active');
   document.body.style.overflow = 'hidden';
 
-  if (hlsSrc && window.Hls && window.Hls.isSupported()) {
-    const hls = new window.Hls({
-      startLevel: -1,
-      capLevelToPlayerSize: true,
-      maxBufferLength: 20,
-      maxMaxBufferLength: 40
-    });
-    activeHls = hls;
-    hls.loadSource(hlsSrc);
-    hls.attachMedia(lightboxVideo);
-    hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-      lightboxVideo.play().catch(() => {});
-    });
-    hls.on(window.Hls.Events.ERROR, (_, data) => {
-      if (data && data.fatal && src) {
-        destroyActiveHls();
-        lightboxVideo.src = src;
-        lightboxVideo.play().catch(() => {});
-      }
-    });
-    return;
-  }
+  activeHls = attachAdaptiveVideo(lightboxVideo, hlsSrc, src, true);
+}
 
-  if (hlsSrc && lightboxVideo.canPlayType('application/vnd.apple.mpegurl')) {
-    lightboxVideo.src = hlsSrc;
-    lightboxVideo.play().catch(() => {});
-    return;
-  }
+function initInlineAdaptiveVideos() {
+  document.querySelectorAll('video[data-hls-src]').forEach((video) => {
+    const hlsSrc = video.dataset.hlsSrc;
+    const mp4Src = video.dataset.mp4Src;
+    let attached = false;
+    const attach = (autoPlay = false) => {
+      if (attached) return;
+      attached = true;
+      attachAdaptiveVideo(video, hlsSrc, mp4Src, autoPlay);
+    };
 
-  if (src) {
-    lightboxVideo.src = src;
-  }
-  lightboxVideo.play().catch(() => {});
+    video.addEventListener('play', () => attach(true), { once: true });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          attach(false);
+          obs.disconnect();
+        }
+      }, { rootMargin: '300px 0px' });
+      obs.observe(video);
+    } else {
+      attach(false);
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initInlineAdaptiveVideos);
+} else {
+  initInlineAdaptiveVideos();
 }
 
 function closeLightbox() {
