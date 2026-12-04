@@ -1331,6 +1331,27 @@ section {
   color: var(--accent-cyan);
 }
 
+.award-authority-note {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+
+.award-authority-note strong {
+  color: #f5c26b;
+  font-weight: 600;
+}
+
+.award-authority-note .note-highlight {
+  color: #fff;
+  font-weight: 600;
+}
+
 /* 产业大卡片 (跨整行) */
 .industry-wide-card {
   grid-column: 1 / -1;
@@ -2233,7 +2254,7 @@ footer {
           </div>
           <div class="stat-number">Top 5</div>
           <div class="stat-label">全球沉浸媒体大奖提名</div>
-          <div class="stat-desc">The Polys 国际前沿赛道荣誉</div>
+          <div class="stat-desc">The Polys“沉浸式媒体奥斯卡”全球五强</div>
         </div>
 
         <div class="glass-card stat-box reveal-item">
@@ -2689,23 +2710,26 @@ footer {
         </div>
         <div class="card-tag">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-          <span>Global Honor · 2026.03</span>
+          <span>Global Honor · 2026</span>
         </div>
-        <h3 class="card-title">The Polys 全球沉浸式媒体大奖 Top 5</h3>
-        <p class="card-desc">
-          AIGC_3D视觉实验室作品凭借卓越的三维生成技术与跨媒介视听语言，入选美国第六届 <strong>The Polys Immersive Awards</strong> 沉浸式大奖，荣获<strong>「年度 AI · 3D 视频创作者」全球五强提名</strong>，系<strong>本届沉浸式媒体大奖唯一华人入围</strong>，代表中国前沿技术团队亮相全球行业殿堂。
+        <h3 class="card-title">美国第六届 The Polys 全球沉浸式媒体大奖 · 全球五强提名</h3>
+        <p class="card-desc" style="flex-grow: 0; margin-bottom: 14px;">
+          <strong>AIGC_3D 视觉实验室</strong>空间视觉作品凭借领先的三维辐射场生成与跨媒介沉浸叙事，成功入围美国第六届 <strong>The Polys Immersive Awards</strong>「年度 AI · 3D 视频创作者」<strong>全球 Top 5 提名</strong>，系<strong>本届赛事唯一入围的华人技术团队</strong>。
         </p>
-        <div class="award-video-trigger" onclick="openVideoLightbox('https://assets.aigc3d.top/resume/polys-awards.mp4?v=2', 'assets/img/polys-awards-poster.jpg?v=2', 'The Polys 6th Annual Immersive Awards · 颁奖现场视频')" title="点击播放 The Polys 颁奖现场视频">
-          <div class="award-video-thumb" style="background-image: url('assets/img/polys-awards-poster.jpg');">
+        <div class="award-authority-note">
+          <strong>关于 The Polys Immersive Awards：</strong>被誉为<span class="note-highlight">“沉浸式媒体的奥斯卡”</span>，由美国沉浸式艺术与科学院（AIAS）主办，每年在纽约举办线下颁奖典礼。作为全球 XR、WebXR 与 3D 高斯泼溅赛道的标杆奖项，它是业内<span class="note-highlight">唯一仅面向头显立体 3D 内容</span>评审的专业大奖（纯 2D 作品无法参评），由全球数十位行业专家投票遴选，入围即代表获得国际前沿空间影像圈层的权威认可。
+        </div>
+        <div class="award-video-trigger" onclick="openVideoLightbox('https://assets.aigc3d.top/resume/polys-awards.mp4?v=3', 'assets/img/polys-awards-poster.jpg?v=3', 'The Polys 6th Annual Immersive Awards · 颁奖现场视频', 'https://assets.aigc3d.top/resume/hls/polys/master.m3u8?v=3')" title="点击播放 The Polys 颁奖现场视频">
+          <div class="award-video-thumb" style="background-image: url('assets/img/polys-awards-poster.jpg?v=3');">
             <div class="award-video-play-icon">▶</div>
           </div>
           <div class="award-video-meta">
             <strong>观看 The Polys 颁奖现场视频</strong>
-            <span>OFFICIAL AWARDS CEREMONY · 点击大屏播放</span>
+            <span>OFFICIAL AWARDS CEREMONY · 自适应高清播放</span>
           </div>
         </div>
         <div class="card-footer-meta">
-          <span>赛事：美国 · 第六届 The Polys Awards</span>
+          <span>主办：美国沉浸式艺术与科学院 (AIAS) · 纽约</span>
           <span>Nominee · Top 5</span>
         </div>
       </div>
@@ -2853,6 +2877,7 @@ footer {
 <!-- ============================================================
      JAVASCRIPT: 背景科技星云粒子、视差光晕与动态交互
      ============================================================ -->
+<script defer src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
 // 1. 背景动态交互粒子系统 (Canvas Matrix / Constellation)
 (function initCyberCanvas() {
@@ -3074,12 +3099,24 @@ const lightboxVideo = document.getElementById('lightboxVideo');
 const lightboxTitle = document.getElementById('lightboxTitle');
 const lightboxClose = document.getElementById('lightboxClose');
 
+let activeHls = null;
+
+function destroyActiveHls() {
+  if (activeHls) {
+    activeHls.destroy();
+    activeHls = null;
+  }
+}
+
 function openLightbox(key, customCaption) {
   const item = mediaSources[key];
   if (!item) return;
 
+  destroyActiveHls();
   if (lightboxVideo) {
     lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.load();
     lightboxVideo.style.display = 'none';
   }
   lightboxImg.style.display = 'block';
@@ -3089,23 +3126,60 @@ function openLightbox(key, customCaption) {
   document.body.style.overflow = 'hidden';
 }
 
-function openVideoLightbox(src, poster, caption) {
+function openVideoLightbox(src, poster, caption, hlsSrc) {
   if (!lightboxVideo) return;
+  destroyActiveHls();
   lightboxImg.style.display = 'none';
   lightboxVideo.style.display = 'block';
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute('src');
+  lightboxVideo.load();
   if (poster) lightboxVideo.poster = poster;
-  if (lightboxVideo.getAttribute('src') !== src) {
-    lightboxVideo.src = src;
-  }
   lightboxTitle.textContent = caption || '视频播放';
   lightboxModal.classList.add('active');
   document.body.style.overflow = 'hidden';
+
+  if (hlsSrc && window.Hls && window.Hls.isSupported()) {
+    const hls = new window.Hls({
+      startLevel: -1,
+      capLevelToPlayerSize: true,
+      maxBufferLength: 20,
+      maxMaxBufferLength: 40
+    });
+    activeHls = hls;
+    hls.loadSource(hlsSrc);
+    hls.attachMedia(lightboxVideo);
+    hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+      lightboxVideo.play().catch(() => {});
+    });
+    hls.on(window.Hls.Events.ERROR, (_, data) => {
+      if (data && data.fatal && src) {
+        destroyActiveHls();
+        lightboxVideo.src = src;
+        lightboxVideo.play().catch(() => {});
+      }
+    });
+    return;
+  }
+
+  if (hlsSrc && lightboxVideo.canPlayType('application/vnd.apple.mpegurl')) {
+    lightboxVideo.src = hlsSrc;
+    lightboxVideo.play().catch(() => {});
+    return;
+  }
+
+  if (src) {
+    lightboxVideo.src = src;
+  }
   lightboxVideo.play().catch(() => {});
 }
 
 function closeLightbox() {
+  destroyActiveHls();
   if (lightboxVideo) {
     lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.load();
   }
   lightboxModal.classList.remove('active');
   document.body.style.overflow = '';
